@@ -112,6 +112,41 @@ compared frame-for-frame.
 0 EV and night needs several stops more. Stars and the Milky Way fade at dark exposures by design; raise *Star
 brightness* instead of exposure.
 
+**Export the sky as an HDRI.** *Files and Export > Export Sky as HDRI* renders the sky, sun, moon, stars and
+(optionally) the clouds to an equirectangular OpenEXR from the active camera's position, for other renderers
+(Octane, Redshift), game engines (Unreal, Unity, Godot) or a heavy EEVEE scene lit by a picture instead of live
+volumes. The image is scene-linear radiance with no exposure or view transform applied, in Blender's Environment
+Texture layout (centre column looks along +X, top row is the zenith; the sun lands within 0.1 deg of its true
+direction), and the sun disc keeps its full energy. A `.json` file beside it gives the sun and moon direction,
+colour and strength for engines that want a separate directional light. Everything outside the AtmosFX collection is
+hidden for the render and every setting is put back afterwards. Fog and haze are off by default (an HDRI is seen
+from infinitely far). A clear sky exports in seconds; a cloudy one renders the whole cloud layer at once (fair-weather
+cumulus: about 13 minutes at 2K, 64 samples, Preview quality, on an Apple M-series GPU), so try 2K first.
+
+**Bake clouds into the sky** (Clouds panel, *Bake Clouds into Sky*) for distant clouds. The cloud layers are
+rendered once, from the camera's position, into an equirectangular image (as the HDRI export does) that becomes the
+sky, and the cloud volumes stop being rendered for the camera. Measured on an Apple M-series GPU, fair-weather
+cumulus, 960x540, 64 samples:
+
+| | Per frame | Ground / sky brightness against live |
+|---|---|---|
+| Live clouds | 502 s | (reference) |
+| Baked, *Cloud Shadows* on (default) | 187 s (2.7x faster) | -2 % / -3 % |
+| Baked, *Cloud Shadows* off | 11.4 s (44x faster) | +45 % / +13 % (no cloud shadow on the ground or the haze) |
+
+The bake itself took 14 minutes at 2K and 64 samples, so it pays for itself from the third frame of an animation.
+With *Cloud Shadows* on, the volumes stay in the render for shadow rays only, so the ground and the haze stay shaded
+where a cloud covers the sun; turn it off for the full speed when the clouds' shadows do not reach the shot. Camera
+and bounce rays see the baked image, so the clouds carry no frame-to-frame volume noise: they were rendered once,
+with as many samples as you gave the bake. The sun and moon discs are kept for the camera only (painted out of the
+copy that lights the scene), so the sun is never counted twice: a baked clear sky lights the ground within 0.01 %
+of the live one.
+
+What you give up: the baked clouds do not move (wind and time of day are frozen), and they have no parallax, so the
+camera should stay near where it was baked (the panel warns when the camera or any sky setting has changed since
+the bake). *Live Clouds* goes back at any time; the image stays on disk (`//atmosfx_sky/`). Changing settings
+afterwards keeps the bake in place, so *Bake Again* when the sky should change.
+
 **Viewport.** *Live update* recomputes everything on each edit: the star bake is cached, so only seed, density and
 resolution changes rebake (a fraction of a second at 4K). Turn *Live update* off while typing many values.
 

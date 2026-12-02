@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.1.0 (2026-12-03)
+
+- **Bake Clouds into Sky** (Clouds panel): render distant clouds once into the sky and every frame after that
+  renders far faster. Measured on fair-weather cumulus (960x540, 64 samples, Apple M-series GPU): 502 s per frame
+  live, 187 s baked with *Cloud Shadows* (ground and sky within 3 % of live), 11.4 s with them off (no cloud
+  shadows). The baked clouds are frozen and carry no frame-to-frame volume noise; the sun is never counted twice
+  (a baked clear sky lights the ground within 0.01 % of the live one). *Live Clouds* undoes it.
+
+- **Export the sky as an HDRI** (*Files and Export > Export Sky as HDRI*): an equirectangular OpenEXR of the sky,
+  sun, moon, stars and clouds, for Octane, Redshift, game engines or a fast EEVEE scene, with a `.json` of the sun
+  and moon direction, colour and strength. Its layout matches Blender's Environment Texture (sun within 0.1 deg)
+  and the sun keeps its full energy, with or without denoising.
+- **Tidier node menu:** the AtmosFX node groups are named with a leading dot (`.AtmosFX Sky`, `.AtmosFX Cloud`,
+  `.AtmosFX Fog`), so Blender no longer lists them under *Add > Group*. Files from 1.0 are migrated on their next
+  refresh.
+
 ## 1.0.0 (2026-11-28)
 
 - The extension zip now contains the GPL-3.0 `LICENSE`.
