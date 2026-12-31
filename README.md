@@ -22,7 +22,6 @@ documented physics you can read in [docs/PHYSICS.md](docs/PHYSICS.md).
 
 AtmosFX is a paid add-on for Blender 5.2 LTS:
 
-- **[Gumroad](https://arshth.gumroad.com/l/atmosfx)**
 - Superhive (formerly Blender Market): coming soon
 
 Every purchase is the complete add-on, including its full Python source under GPL-3.0-or-later, and its updates.
