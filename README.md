@@ -3,14 +3,16 @@
 **Physically based skies, stars, moon, clouds and fog for Blender** — part of [OpenSimFX](https://www.opensimfx.in),
 alongside BlastFX, RainFX and FlowFX.
 
-![Fair-weather cumulus over hills](docs/img/fair_weather_cumulus.webp)
+![Golden hour over ocean waves with FlowFX and RainFX](img/golden_ocean.png)
 
 | | |
 |---|---|
-| ![A cumulonimbus storm cell](docs/img/storm_cell.webp) | ![Golden hour through haze](docs/img/golden_hour.webp) |
-| ![Valley fog below the hills](docs/img/valley_fog.webp) | ![The Milky Way over a dark site](docs/img/milky_way_dark_site.webp) |
+| ![Blue hour from the same camera with FlowFX and RainFX](img/blue_ocean.png) | ![Fair-weather cumulus above the hills](img/fair_weather_cumulus.webp) |
+| ![Towering storm cloud in afternoon light](img/storm_cell.webp) | ![Low fog settling into a valley](img/valley_fog.webp) |
+| ![Golden light through haze over the hills](img/golden_hour.webp) | ![Milky Way at a dark site](img/milky_way_dark_site.webp) |
+| ![Sunset lighting on layered clouds](img/sunset_clouds.png) | ![Stars over a dark ridgeline](img/starry_night.png) |
 
-_Cycles renders from the add-on's own render script. No compositing._
+_Development preview rendered in Blender 5.3.1 with Cycles. The two ocean frames use the same camera, FlowFX water and RainFX precipitation. Only the solar time changes. The hills show AtmosFX alone, with volumetric clouds at Draft quality._
 
 AtmosFX builds a complete atmosphere in one click: a Nishita sky driven by a real sun position, a star field with
 recognisable constellations, a Milky Way, a moon with correct phase and lit limb, volumetric cloud layers, a cheap 2D
