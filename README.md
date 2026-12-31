@@ -9,8 +9,8 @@ alongside BlastFX, RainFX and FlowFX.
 |---|---|
 | ![Blue hour from the same camera with FlowFX and RainFX](img/blue_ocean.png) | ![Milky Way dust lanes above the ridge](img/milky_way_dark_site.webp) |
 | ![Faint stars above a moonless valley](img/starry_night.png) | ![Low fog settling into a valley](img/valley_fog.webp) |
-| ![Towering storm cloud in afternoon light](img/storm_cell.webp) | ![Fair-weather cumulus above the hills](img/fair_weather_cumulus.webp) |
-| ![Golden light through haze over the hills](img/golden_hour.webp) | ![Sunset lighting on layered clouds](img/sunset_clouds.png) |
+| ![Storm cell with rising towers in afternoon light](img/storm_cell.webp) | ![Fair-weather cumulus above the hills](img/fair_weather_cumulus.webp) |
+| ![Golden light through haze over the hills](img/golden_hour.webp) | ![Sunset light across the cloud deck and hills](img/sunset_clouds.png) |
 
 _Development preview rendered in Blender 5.3.1 with Cycles. The ocean views share one camera, FlowFX water and RainFX precipitation. The hill scenes use AtmosFX alone, with the cumulus and storm cell shown as Draft cloud studies. The night skies combine catalog stars, simulated faint stars and procedural galactic dust._
 
