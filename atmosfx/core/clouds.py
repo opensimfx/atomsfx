@@ -93,7 +93,7 @@ def coverage_threshold(coverage: float, mean: float = FIELD_MEAN, std: float = F
         return 1.5
     if c >= 0.995:
         return -0.5
-    return FIELD_MEAN - FIELD_STD * NormalDist().inv_cdf(c)
+    return mean - std * NormalDist().inv_cdf(c)
 
 
 def wind_vector(speed_ms: float, direction_deg: float) -> tuple[float, float, float]:

@@ -7,12 +7,12 @@ alongside BlastFX, RainFX and FlowFX.
 
 | | |
 |---|---|
-| ![Blue hour from the same camera with FlowFX and RainFX](img/blue_ocean.png) | ![Fair-weather cumulus above the hills](img/fair_weather_cumulus.webp) |
-| ![Towering storm cloud in afternoon light](img/storm_cell.webp) | ![Low fog settling into a valley](img/valley_fog.webp) |
-| ![Golden light through haze over the hills](img/golden_hour.webp) | ![Milky Way at a dark site](img/milky_way_dark_site.webp) |
-| ![Sunset lighting on layered clouds](img/sunset_clouds.png) | ![Stars over a dark ridgeline](img/starry_night.png) |
+| ![Blue hour from the same camera with FlowFX and RainFX](img/blue_ocean.png) | ![Milky Way dust lanes above the ridge](img/milky_way_dark_site.webp) |
+| ![Faint stars above a moonless valley](img/starry_night.png) | ![Low fog settling into a valley](img/valley_fog.webp) |
+| ![Towering storm cloud in afternoon light](img/storm_cell.webp) | ![Fair-weather cumulus above the hills](img/fair_weather_cumulus.webp) |
+| ![Golden light through haze over the hills](img/golden_hour.webp) | ![Sunset lighting on layered clouds](img/sunset_clouds.png) |
 
-_Development preview rendered in Blender 5.3.1 with Cycles. The two ocean frames use the same camera, FlowFX water and RainFX precipitation. Only the solar time changes. The hills show AtmosFX alone, with volumetric clouds at Draft quality._
+_Development preview rendered in Blender 5.3.1 with Cycles. The ocean views share one camera, FlowFX water and RainFX precipitation. The hill scenes use AtmosFX alone, with the cumulus and storm cell shown as Draft cloud studies. The night skies combine catalog stars, simulated faint stars and procedural galactic dust._
 
 AtmosFX builds a complete atmosphere in one click: a Nishita sky driven by a real sun position, a star field with
 recognisable constellations, a Milky Way, a moon with correct phase and lit limb, volumetric cloud layers, a cheap 2D

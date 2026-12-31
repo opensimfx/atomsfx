@@ -39,6 +39,16 @@ def test_coverage_threshold_is_the_quantile():
         assert frac == pytest.approx(c, abs=1e-6)
 
 
+@pytest.mark.parametrize("kind", C.KINDS.values(), ids=C.KINDS.keys())
+def test_layer_coverage_uses_its_own_field_statistics(kind):
+    from statistics import NormalDist
+
+    field = NormalDist(kind.field_mean, kind.field_std)
+    for coverage in (0.15, 0.4, 0.7):
+        values = C.socket_values(layer(kind=kind.key, coverage=coverage))
+        assert 1 - field.cdf(values["Threshold"]) == pytest.approx(coverage)
+
+
 def test_wind_vector_compass():
     assert C.wind_vector(10, 0) == pytest.approx((0, 10, 0), abs=1e-9)           # north = +Y
     assert C.wind_vector(10, 90) == pytest.approx((10, 0, 0), abs=1e-9)          # east = +X
