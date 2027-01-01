@@ -125,6 +125,13 @@ def cell_center(layer) -> tuple[float, float, float]:
     return (d * math.sin(b), d * math.cos(b), 0.0)
 
 
+def rain_depth(layer):
+    """Additional metres of domain below a wet storm. Ordinary layers retain their original bounds."""
+    if getattr(layer, "cell", 0) > 0 and getattr(layer, "rain_curtain", 0) > 0:
+        return max(0.0, layer.altitude_m)
+    return 0.0
+
+
 def socket_values(layer, quality: str = "PREVIEW") -> dict:
     """Values for the inputs of the shared cloud node group. ``layer`` is a ``CloudLayerCfg``-like object."""
     k = kind(layer.kind)
@@ -154,6 +161,7 @@ def socket_values(layer, quality: str = "PREVIEW") -> dict:
         "Weather": k.weather,
         "Fill": QUALITY_FILL.get(quality, 0.35),
         "Cell Center": cell_center(layer),
+        "Rain Curtain": layer.rain_curtain * layer.cell if rain_depth(layer) else 0.0,
         "Cell Radius": max(getattr(layer, "cell_radius_m", 7000.0), 1.0),
         "Cell Strength": CELL_GAIN * k.field_std * min(max(getattr(layer, "cell", 0.0), 0.0), 1.0),
         "Evolution": EVOLUTION_RATE * max(getattr(layer, "evolution", 0.0), 0.0),
@@ -249,4 +257,4 @@ def estimate_domain_cost(layer, quality: str = "PREVIEW") -> float:
     """Unit-less relative render cost of a layer (domain volume in km^3 x octaves), shown in the UI."""
     fitted = cell_domain(layer)
     area_km2 = math.pi * ((fitted[1] if fitted else layer.radius_m) / 1000.0) ** 2
-    return area_km2 * (layer.thickness_m / 1000.0) * QUALITY_OCTAVES.get(quality, 4.0) / 100.0
+    return area_km2 * ((layer.thickness_m + rain_depth(layer)) / 1000.0) * QUALITY_OCTAVES.get(quality, 4.0) / 100.0

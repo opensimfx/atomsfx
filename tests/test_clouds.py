@@ -144,3 +144,16 @@ def test_storm_only_layer_gets_a_domain_fitted_to_its_cell():
     # a layer with real cover elsewhere, or no cell, keeps its full camera-following domain
     assert C.cell_domain(N(**{**vars(storm), "coverage": 0.4})) is None
     assert C.cell_domain(N(**{**vars(storm), "cell": 0.0})) is None
+
+
+def test_rain_curtain_only_extends_wet_storm_cells():
+    storm = layer(cell=0.8, rain_curtain=0.5, altitude_m=1400, thickness_m=5600)
+    assert C.rain_depth(storm) == 1400
+    assert C.socket_values(storm)["Rain Curtain"] == pytest.approx(0.4)
+    wet_cost = C.estimate_domain_cost(storm)
+    storm.rain_curtain = 0
+    assert C.rain_depth(storm) == 0
+    assert wet_cost == pytest.approx(1.25 * C.estimate_domain_cost(storm))
+    assert C.rain_depth(layer(rain_curtain=1, cell=0)) == 0
+    assert C.rain_depth(layer(rain_curtain=1, cell=1, altitude_m=0)) == 0
+    assert C.socket_values(layer())["Rain Curtain"] == 0

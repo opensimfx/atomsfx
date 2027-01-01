@@ -307,7 +307,8 @@
      "cell": 0.0,
      "cell_bearing_deg": 0.0,
      "cell_distance_m": 15000.0,
-     "cell_radius_m": 7000.0
+     "cell_radius_m": 7000.0,
+     "rain_curtain": 0.0
     }
    ],
    "deck": {
@@ -1047,7 +1048,8 @@
      "cell": 0.0,
      "cell_bearing_deg": 0.0,
      "cell_distance_m": 15000.0,
-     "cell_radius_m": 7000.0
+     "cell_radius_m": 7000.0,
+     "rain_curtain": 0.0
     }
    ],
    "deck": {
@@ -1148,7 +1150,8 @@
      "cell": 0.0,
      "cell_bearing_deg": 0.0,
      "cell_distance_m": 15000.0,
-     "cell_radius_m": 7000.0
+     "cell_radius_m": 7000.0,
+     "rain_curtain": 0.0
     }
    ],
    "deck": {
@@ -1249,7 +1252,8 @@
      "cell": 0.0,
      "cell_bearing_deg": 0.0,
      "cell_distance_m": 15000.0,
-     "cell_radius_m": 7000.0
+     "cell_radius_m": 7000.0,
+     "rain_curtain": 0.0
     }
    ],
    "deck": {
@@ -1350,7 +1354,8 @@
      "cell": 0.0,
      "cell_bearing_deg": 0.0,
      "cell_distance_m": 15000.0,
-     "cell_radius_m": 7000.0
+     "cell_radius_m": 7000.0,
+     "rain_curtain": 0.0
     }
    ],
    "deck": {
@@ -1451,7 +1456,8 @@
      "cell": 1.0,
      "cell_bearing_deg": 20.0,
      "cell_distance_m": 22000.0,
-     "cell_radius_m": 7400.0
+     "cell_radius_m": 7400.0,
+     "rain_curtain": 0.65
     }
    ],
    "deck": {
@@ -1552,7 +1558,8 @@
      "cell": 0.0,
      "cell_bearing_deg": 0.0,
      "cell_distance_m": 15000.0,
-     "cell_radius_m": 7000.0
+     "cell_radius_m": 7000.0,
+     "rain_curtain": 0.0
     }
    ],
    "deck": {
@@ -1733,7 +1740,8 @@
      "cell": 0.0,
      "cell_bearing_deg": 0.0,
      "cell_distance_m": 15000.0,
-     "cell_radius_m": 7000.0
+     "cell_radius_m": 7000.0,
+     "rain_curtain": 0.0
     }
    ],
    "deck": {

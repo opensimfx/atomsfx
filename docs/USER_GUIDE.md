@@ -59,6 +59,13 @@ cloud grow and dissolve in place as well as drift (1 = real cumulus, which turns
 frozen shapes); it costs no render time. **Lightning** sets flashes per minute lighting the layer from inside (in
 the storm cell when there is one), each flash a few return strokes a few frames apart, keyed over the scene's frame
 range; *Flash brightness* scales them. *Relative cost* is a rough guide.
+
+**Rain Curtain** in the development preview adds a distant veil below an active storm cell. Its streaks
+lean with the wind and fade near world Z = 0. Use RainFX for individual close drops and collisions.
+The shared storm envelope scales curtain intensity. Set Rain Curtain to zero to restore the smaller
+cloud domain and skip the extra shader noise. Reapply the Storm cell preset in older scenes to load
+its new default.
+
 **2D Cloud Deck** - a high cloud layer drawn in the sky: no render cost, no shadows, ideal for cirrus.
 
 **Fog and Haze** - *Haze* (a dome around the camera), *Domain* (a fog bank you place) or *Both*. Visibility in metres
