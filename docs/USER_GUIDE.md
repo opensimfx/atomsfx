@@ -188,3 +188,15 @@ scene.atmosfx.time_mode = "EARTH"; scene.atmosfx.latitude = 28.6; scene.atmosfx.
 ```
 
 See `examples/quickstart.py` and `examples/day_timelapse.py`.
+
+## Memory and simulation controls in the development preview
+
+**Shot Quality → Auto · System Memory** checks available RAM and other unbaked domains. With
+at least 3 GiB of estimated headroom it selects Balanced. Otherwise it selects Light, including
+when the OS cannot report memory. **Restore Original** returns to the saved scene settings.
+The check runs when you press the button. It never changes quality halfway through a render.
+Estimates cannot guarantee a peak RAM limit.
+
+In **Visual Presets**, open the thumbnail picker to compare skies, then choose **Use Selected
+Preset**. The main menu includes presets without thumbnails. The coastal previews use custom geometry,
+FlowFX water and RainFX precipitation. Applying a sky keeps the rest of your scene in place.
