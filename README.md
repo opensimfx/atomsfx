@@ -12,6 +12,10 @@ alongside BlastFX, RainFX and FlowFX.
 | ![Storm cell with a wind-sheared rain curtain over the valley](img/storm_cell.webp) | ![Fair-weather cumulus above the hills](img/fair_weather_cumulus.webp) |
 | ![Golden light through haze over the hills](img/golden_hour.webp) | ![Sunset light across the cloud deck and hills](img/sunset_clouds.png) |
 
+![A lighthouse reflected in the sea at blue hour](img/beacon.png)
+
+_The lighthouse and rocky coast are custom scene geometry. AtmosFX lights the sky and FlowFX supplies the water._
+
 _Development preview rendered in Blender 5.3.1 with Cycles. The ocean views share one camera, FlowFX water and RainFX precipitation. The hill scenes use AtmosFX alone, with the cumulus and storm cell shown as Draft cloud studies. The night skies combine catalog stars, simulated faint stars and procedural galactic dust._
 
 AtmosFX builds a complete atmosphere in one click: a Nishita sky driven by a real sun position, a star field with
